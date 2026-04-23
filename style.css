@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    height: 100vh; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%, #1e3c72);
+    background-size: 200% 200%; animation: gradientBG 15s ease infinite;
+    color: white; display: flex; flex-direction: column; overflow: hidden;
+}
+
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; background: rgba(0, 0, 0, 0.2); }
+header h1 { font-size: 1.8rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+
+.controls { display: flex; align-items: center; gap: 1rem; }
+
+button {
+    padding: 0.8rem 1.5rem; border: none; border-radius: 30px;
+    background: #e74c3c; color: white; font-weight: 600; cursor: pointer;
+    transition: background 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+button.active { background: #2ecc71; }
+#exit-piano-btn { background: #9b59b6; } /* Botón morado para salir del piano */
+
+main { display: flex; flex-direction: column; flex: 1; padding: 1rem 2rem; gap: 1rem; }
+
+.camera-section {
+    flex: 1; display: flex; justify-content: center; align-items: center;
+    border-radius: 20px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1); padding: 1rem; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.video-wrapper { position: relative; width: 100%; height: 100%; max-width: 1000px; border-radius: 15px; overflow: hidden; background: #000; }
+#video, #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+.target-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border: 3px dashed rgba(255, 255, 255, 0.8); border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.5); transition: opacity 0.3s; }
+#note-indicator { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 10px; font-size: 1.2rem; font-weight: bold; display: none; }
+
+.sounds-section { display: flex; justify-content: center; gap: 1.5rem; padding-bottom: 1rem; }
+.sound-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 1rem; text-align: center; width: 180px; transition: all 0.4s ease; filter: grayscale(100%); opacity: 0.6; }
+.sound-card.active { filter: grayscale(0%); opacity: 1; transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); border: 1px solid rgba(255, 255, 255, 0.5); }
+#card-green.active { background: rgba(46, 204, 113, 0.4); }
+#card-blue.active { background: rgba(52, 152, 219, 0.4); }
+#card-red.active { background: rgba(231, 76, 60, 0.4); }
+#card-yellow.active { background: rgba(241, 196, 15, 0.4); }
+.sound-card .icon { font-size: 2.5rem; }

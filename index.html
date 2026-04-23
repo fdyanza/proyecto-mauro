@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinfonía de Colores | Piano Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <header>
+        <h1>Sinfonía de Colores</h1>
+        <div class="controls">
+            <p id="status">Cámara apagada</p>
+            <button id="exit-piano-btn" style="display: none;">Volver a Naturaleza</button> 
+            <button id="toggle-camera-btn">Encender Cámara</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="camera-section glass-panel">
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div class="target-box" id="target-box"></div>
+                <div id="note-indicator">🎵 Muestra colores en tus dedos</div>
+            </div>
+        </section>
+
+        <section class="sounds-section">
+            <div class="sound-card" id="card-green">
+                <div class="icon">🌿</div>
+                <h3>Verde</h3>
+                <audio id="audio-green" loop src="sonidos/pajaros.mp3"></audio>
+            </div>
+            
+            <div class="sound-card" id="card-blue">
+                <div class="icon">🌊</div>
+                <h3>Azul</h3>
+                <audio id="audio-blue" loop src="sonidos/mar.mp3"></audio>
+            </div>
+
+            <div class="sound-card" id="card-red">
+                <div class="icon">🌧️</div>
+                <h3>Rojo</h3>
+                <audio id="audio-red" loop src="sonidos/lluvia.mp3"></audio>
+            </div>
+
+            <div class="sound-card" id="card-yellow">
+                <div class="icon">🎹</div>
+                <h3>Amarillo (Piano)</h3>
+                <p>Bloquea la cámara para detectar dedos</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
